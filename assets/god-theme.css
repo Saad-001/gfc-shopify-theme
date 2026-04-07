@@ -1,0 +1,225 @@
+/*
+ * God's Favorite Coffee — Custom Theme Foundation
+ * ================================================
+ * All custom variables, utilities, and base styles for GOD sections.
+ *
+ * RULES:
+ *  - All custom CSS classes are prefixed with "god-" to avoid Dawn collisions.
+ *  - Color palette variables and font variables are defined here (update when
+ *    brand assets are provided).
+ *  - These variables are available globally, so any GOD section can consume
+ *    them without re-declaring.
+ *
+ * TABLE OF CONTENTS:
+ *  1. Brand Font Variables      (update with real fonts when provided)
+ *  2. Text Size Scale Variables
+ *  3. Brand Color Variables     (update with real palette when provided)
+ *  4. Extended Color Scheme CSS (generated per-scheme in theme.liquid)
+ *  5. Section Width Utilities
+ *  6. Section Base Styles
+ */
+
+
+/* =============================================================================
+   1. BRAND FONT VARIABLES
+   Update --god-font-* values once the actual custom fonts are provided.
+   These intentionally fall back to Dawn's own font variables so nothing
+   breaks before the real fonts are wired up.
+   ============================================================================= */
+
+:root {
+  /* Primary heading font — e.g. display / serif */
+  --god-font-heading: var(--font-heading-family);
+
+  /* Subheading / label font — can differ from heading */
+  --god-font-subheading: var(--font-heading-family);
+
+  /* Body copy font */
+  --god-font-body: var(--font-body-family);
+
+  /* Accent / decorative font — e.g. script, italic serif */
+  --god-font-accent: var(--font-heading-family);
+}
+
+
+/* =============================================================================
+   2. TEXT SIZE SCALE VARIABLES
+   A fixed type scale in rem units (base = 1.6rem = 16px at 100% zoom).
+   Use these on GOD section elements rather than hard-coding px/rem values.
+   ============================================================================= */
+
+:root {
+  --god-text-size-xs:   1.1rem;   /* ~11px — fine print, labels          */
+  --god-text-size-sm:   1.3rem;   /* ~13px — captions, helper text       */
+  --god-text-size-base: 1.5rem;   /* ~15px — default body (mobile)       */
+  --god-text-size-md:   1.6rem;   /* ~16px — default body (desktop)      */
+  --god-text-size-lg:   1.8rem;   /* ~18px — lead text, sub-body         */
+  --god-text-size-xl:   2.2rem;   /* ~22px — small headings / overlines  */
+  --god-text-size-2xl:  2.8rem;   /* ~28px — section subheadings (mob)   */
+  --god-text-size-3xl:  3.6rem;   /* ~36px — section headings (mob)      */
+  --god-text-size-4xl:  4.8rem;   /* ~48px — hero subheadings            */
+  --god-text-size-5xl:  6.4rem;   /* ~64px — hero headings               */
+  --god-text-size-6xl:  8.0rem;   /* ~80px — display / oversized text    */
+}
+
+
+/* =============================================================================
+   3. BRAND COLOR VARIABLES
+   Static brand palette — NOT tied to color schemes.
+   These are absolute brand values (will be updated with the real palette).
+   For theme-editor-controlled colors, use Dawn's --color-* scheme variables.
+   ============================================================================= */
+
+:root {
+  /* --- Primary Brand Colors --- */
+  --god-color-brand-primary:       #3D0B0B;   /* Deep Burgundy / Oxblood — CTA, Accent */
+  --god-color-brand-primary-rgb:   61, 11, 11;
+
+  --god-color-brand-primary-hover: #2A0707;   /* Oxblood Dark — button hover */
+  --god-color-brand-primary-hover-rgb: 42, 7, 7;
+
+  /* --- Background Surfaces --- */
+  --god-color-bg-page:      #2A2D2E;   /* Cool Ash Gray — page background     */
+  --god-color-bg-card:      #1C1E1F;   /* Dark Graphite — cards & footer      */
+  --god-color-bg-texture:   #3E3A36;   /* Cool Walnut Gray — texture sections */
+  --god-color-bg-overlay:   #1A2426;   /* Dark Teal Shadow — hero/grunge      */
+
+  /* --- Text Colors --- */
+  --god-color-text-primary:   #F0EDED;   /* Off White — primary text   */
+  --god-color-text-secondary: #A8A8A8;   /* Light Ash — captions       */
+
+  /* --- Metallic / Accent --- */
+  --god-color-metal-aluminum: #B0B7BC;   /* Brushed Aluminum — borders, badges, icons */
+  --god-color-metal-chrome:   #D4D8DB;   /* Chrome Silver — highlights, links, hover  */
+  --god-color-divider:        #3A3D3E;   /* Graphite Line — dividers, card borders    */
+
+  /* --- Semantic / UI Colors --- */
+  --god-color-success: #4A5240;   /* Muted Olive  */
+  --god-color-error:   #7A1515;   /* Dark Red      */
+}
+
+
+/* =============================================================================
+   3b. ABSOLUTE NOs (enforced via code convention — never use these)
+   Per brand guidelines: no brown, no orange, no yellow, no #000000, no #FFFFFF
+   Use --god-color-bg-card (#1C1E1F) instead of pure black.
+   Use --god-color-text-primary (#F0EDED) instead of pure white.
+   ============================================================================= */
+
+
+/* =============================================================================
+   4. EXTENDED COLOR SCHEME VARIABLES
+   These are generated in layout/theme.liquid inside the {% for scheme %} loop
+   for every color scheme that has the extra god-* fields defined.
+   The CSS variable names below are what GOD sections should consume.
+
+   Variables output per scheme (see theme.liquid):
+     --god-color-scheme-accent        (custom accent color per scheme)
+     --god-color-scheme-accent-text   (text on accent)
+     --god-color-scheme-highlight     (highlight / surface-2 color)
+     --god-color-scheme-highlight-text
+
+   Until palette is provided, sections fall back to Dawn's built-in vars.
+   ============================================================================= */
+
+
+/* =============================================================================
+   5. SECTION WIDTH UTILITIES
+   GOD sections use a two-layer structure:
+     Outer .god-section  — always full-viewport-width (holds color scheme bg)
+     Inner .god-section__content — controls the readable content width
+
+   Three width modes, set by section.settings.section_width in the schema:
+     "page"   → .god-section__content--page    (respects --page-width, like Dawn)
+     "full"   → .god-section__content--full    (edge-to-edge, no max-width)
+     "custom" → .god-section__content--custom  (section-specific horizontal padding,
+                                                 injected via {%- style -%} per section)
+   ============================================================================= */
+
+/* --- Outer wrapper (replaces role of color-* wrapper in Dawn) --- */
+.god-section {
+  position: relative;
+  width: 100%;
+}
+
+/* --- Page width (default): mirrors Dawn's .page-width --- */
+.god-section__content--page {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .god-section__content--page {
+    padding-inline: 5rem;
+  }
+}
+
+/* --- Full width: stretches edge to edge with minimal breathing room --- */
+.god-section__content--full {
+  width: 100%;
+  /* Sections can optionally add inner padding in their own CSS if needed */
+}
+
+/* --- Custom width: horizontal padding set inline per-section via {%- style -%} --- */
+/* Class is applied by Liquid; padding values come from section settings */
+.god-section__content--custom {
+  width: 100%;
+  /* padding-inline is set via .section-{id}-width injected style block */
+}
+
+
+/* =============================================================================
+   6. SECTION BASE STYLES
+   Common reset/base rules applied to all GOD section content containers.
+   ============================================================================= */
+
+.god-section__content {
+  position: relative;
+}
+
+/* Headings inside GOD sections use brand font by default */
+.god-section .god-heading {
+  font-family: var(--god-font-heading);
+  font-size: var(--god-text-size-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.god-section .god-subheading {
+  font-family: var(--god-font-subheading);
+  font-size: var(--god-text-size-xl);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.god-section .god-body-text {
+  font-family: var(--god-font-body);
+  font-size: var(--god-text-size-md);
+  line-height: 1.6;
+}
+
+.god-section .god-label {
+  font-family: var(--god-font-subheading);
+  font-size: var(--god-text-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Desktop type scale bumps */
+@media screen and (min-width: 750px) {
+  .god-section .god-heading {
+    font-size: var(--god-text-size-4xl);
+  }
+
+  .god-section .god-subheading {
+    font-size: var(--god-text-size-2xl);
+  }
+
+  .god-section .god-body-text {
+    font-size: var(--god-text-size-lg);
+  }
+}
